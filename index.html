@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071629">
+  <title>SOS Supreme Tech | Technology • Quality • Trust</title>
+  <meta name="description" content="Shop useful technology and everyday essentials from SOS Supreme Tech in Liberia. Order through WhatsApp.">
+  <style>
+    :root{--navy:#071629;--navy2:#102943;--gold:#d8b45a;--cream:#f7f5ef;--ink:#172333;--muted:#657386}
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--cream);color:var(--ink)}
+    header{background:linear-gradient(130deg,var(--navy),#163653);color:white;padding:18px 5%;position:sticky;top:0;z-index:10;box-shadow:0 3px 18px #0002}
+    .nav{max-width:1150px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{font-size:19px;font-weight:800;letter-spacing:.5px}.brand span{color:var(--gold)}.tag{font-size:11px;color:#e9d59d;letter-spacing:1.5px;margin-top:4px}
+    nav{display:flex;gap:18px;align-items:center}nav a{color:white;text-decoration:none;font-size:14px}
+    .hero{background:linear-gradient(120deg,#071629ed,#102943e8),radial-gradient(circle at 80% 20%,#d8b45a55,transparent 35%);color:white;padding:76px 5% 70px}
+    .hero-inner{max-width:1150px;margin:auto}.eyebrow{color:var(--gold);font-weight:bold;letter-spacing:2px;text-transform:uppercase;font-size:12px}
+    h1{font-size:clamp(36px,6vw,62px);line-height:1.05;max-width:720px;margin:16px 0}.hero p{max-width:600px;color:#d8e0e9;line-height:1.7;font-size:17px}
+    .btn{display:inline-block;background:var(--gold);color:#071629;text-decoration:none;border:0;border-radius:7px;padding:13px 19px;font-weight:800;cursor:pointer}
+    .btn.secondary{background:transparent;color:white;border:1px solid #ffffff80;margin-left:8px}
+    .wrap{max-width:1150px;margin:auto;padding:48px 5%}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:22px}
+    h2{font-size:30px;color:var(--navy);margin:0 0 8px}.sub{color:var(--muted);margin:0;line-height:1.5}
+    .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+    .card{background:white;border:1px solid #e8e5dc;border-radius:13px;overflow:hidden;box-shadow:0 5px 20px #1029430c;display:flex;flex-direction:column}
+    .product-art{height:145px;background:linear-gradient(135deg,#edf0f2,#f8f4e8);display:grid;place-items:center;font-size:55px}
+    .card-body{padding:17px;display:flex;flex-direction:column;flex:1}.card h3{margin:0 0 8px;color:var(--navy);font-size:18px}.card p{color:var(--muted);font-size:13px;line-height:1.5;flex:1;margin:0 0 14px}
+    .price{font-weight:800;color:#9b7622;margin-bottom:13px}.card .btn{width:100%;text-align:center}
+    .info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin-top:22px}
+    .info{background:white;border:1px solid #e8e5dc;padding:20px;border-radius:12px}.info strong{display:block;color:var(--navy);margin-bottom:8px}.info p{color:var(--muted);font-size:14px;line-height:1.6;margin:0}
+    .order-panel{background:white;border:1px solid #e8e5dc;border-radius:14px;padding:22px;max-width:700px}
+    label{display:block;font-size:13px;font-weight:bold;margin:14px 0 6px;color:var(--navy)}
+    input,select,textarea{width:100%;padding:12px;border:1px solid #cbd2d9;border-radius:7px;font:inherit;background:#fff}
+    textarea{min-height:75px;resize:vertical}.hint{font-size:12px;color:var(--muted);line-height:1.5;margin-top:7px}
+    footer{background:var(--navy);color:#d8e0e9;padding:28px 5%;text-align:center;font-size:13px;line-height:1.8}
+    footer strong{color:var(--gold)}.whatsapp{position:fixed;right:18px;bottom:18px;background:#168b50;color:white;text-decoration:none;border-radius:50px;padding:14px 18px;font-weight:bold;box-shadow:0 5px 18px #0003;z-index:12}
+    @media(max-width:650px){nav{gap:10px}nav a{font-size:12px}.hero{padding:55px 5%}.section-head{display:block}.btn.secondary{margin:10px 0 0}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <div><div class="brand">SOS <span>SUPREME TECH</span></div><div class="tag">TECHNOLOGY • QUALITY • TRUST</div></div>
+    <nav><a href="#shop">Shop</a><a href="#about">About</a><a href="#order">Order</a></nav>
+  </div>
+</header>
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Your Technology, Our Priority</div>
+    <h1>Smart solutions for everyday life.</h1>
+    <p>Discover useful technology, home essentials and personal-care products from SOS Supreme Tech. Browse our catalogue and place your order directly through WhatsApp.</p>
+    <a class="btn" href="#shop">Explore products</a><a class="btn secondary" href="#order">Place an order</a>
+  </div>
+</section>
+
+<main>
+<section class="wrap" id="shop">
+  <div class="section-head"><div><h2>Our Products</h2><p class="sub">Choose an item to start your order. Prices are shown in US dollars.</p></div></div>
+  <div class="products" id="product-list"></div>
+  <p class="hint">Some products are listed as “Contact for price” while their prices are being confirmed. Product availability may change.</p>
+</section>
+
+<section class="wrap" id="about">
+  <h2>Why shop with SOS Supreme Tech?</h2>
+  <p class="sub">We aim to make useful products easy to discover and order in Liberia.</p>
+  <div class="info-grid">
+    <div class="info"><strong>Technology • Quality • Trust</strong><p>Our promise is to help customers find practical products with clear information.</p></div>
+    <div class="info"><strong>Delivery in Liberia</strong><p>Delivery fees depend on your location. We confirm the delivery charge with you before completing the order.</p></div>
+    <div class="info"><strong>Flexible payment</strong><p>Choose to pay upon delivery or pay before delivery. We will confirm the payment details with you.</p></div>
+  </div>
+</section>
+
+<section class="wrap" id="order">
+  <h2>Place an order</h2>
+  <p class="sub">Fill in your details. Your order will open as a WhatsApp message for you to review and send.</p>
+  <div class="order-panel">
+    <form id="order-form">
+      <label for="customer">Your name</label><input id="customer" required placeholder="Enter your full name">
+      <label for="phone">Phone number</label><input id="phone" required type="tel" placeholder="Your contact number">
+      <label for="product">Product</label><select id="product" required><option value="">Choose a product</option></select>
+      <label for="quantity">Quantity</label><input id="quantity" type="number" min="1" value="1" required>
+      <label for="location">Delivery location</label><input id="location" required placeholder="Town, community or landmark">
+      <label for="payment">Payment method</label>
+      <select id="payment" required><option value="Pay upon delivery">Pay upon delivery</option><option value="Pay before delivery">Pay before delivery</option></select>
+      <label for="notes">Additional details (optional)</label><textarea id="notes" placeholder="Any other delivery instructions?"></textarea>
+      <p class="hint">Delivery fee depends on your location and will be confirmed separately. The order is not submitted until you send the WhatsApp message.</p>
+      <button class="btn" type="submit" style="margin-top:16px;width:100%">Send order through WhatsApp</button>
+    </form>
+  </div>
+</section>
+</main>
+<footer><strong>SOS SUPREME TECH</strong><br>Technology • Quality • Trust<br>Your Technology, Our Priority<br>WhatsApp: +231 887 225 271<br>© <span id="year"></span> SOS Supreme Tech</footer>
+<a class="whatsapp" href="https://wa.me/231887225271" target="_blank" rel="noopener">WhatsApp us</a>
+
+<script>
+  // EDIT PRODUCT NAMES OR PRICES HERE WHENEVER YOUR PRICES CHANGE.
+  // Use a number for a price, or null to show "Contact for price".
+  const products = [
+    {name:"GPS Tracker", price:30, icon:"📍", description:"Help locate your vehicle and other valuable belongings."},
+    {name:"Flashlight", price:5, icon:"🔦", description:"A handy light for everyday use."},
+    {name:"CCTV Camera", price:30, icon:"📷", description:"A camera option for monitoring your space."},
+    {name:"Portable Fan", price:15, icon:"🌀", description:"Portable cooling for home or on the go."},
+    {name:"Mouse Repeller", price:20, icon:"🐭", description:"A device designed to help deter mice."},
+    {name:"Turmeric Soap", price:5, icon:"🧼", description:"A turmeric-based personal-care soap."},
+    {name:"Mosquito Repellent", price:null, icon:"🦟", description:"Contact us for the current price."},
+    {name:"Hair Removal Paste", price:null, icon:"✨", description:"Contact us for the current price."},
+    {name:"3-in-1 Ultrasonic Pest Defense", price:null, icon:"🛡️", description:"Ultrasonic, PIR sensor and LED strobe features."},
+    {name:"Personal Mini Fan", price:null, icon:"💨", description:"Compact personal cooling device."}
+  ];
+  const money = p => p === null ? "Contact for price" : "$" + p.toFixed(2);
+  const list = document.getElementById("product-list");
+  const select = document.getElementById("product");
+  products.forEach((p,i)=>{
+    const card=document.createElement("article"); card.className="card";
+    card.innerHTML=`<div class="product-art" aria-hidden="true">${p.icon}</div><div class="card-body"><h3>${p.name}</h3><p>${p.description}</p><div class="price">${money(p.price)}</div><button class="btn" type="button" data-product="${i}">Order this product</button></div>`;
+    list.appendChild(card);
+    const option=document.createElement("option"); option.value=String(i); option.textContent=`${p.name} — ${money(p.price)}`; select.appendChild(option);
+  });
+  list.addEventListener("click",e=>{const b=e.target.closest("button[data-product]");if(!b)return;select.value=b.dataset.product;document.getElementById("order").scrollIntoView({behavior:"smooth"});});
+  document.getElementById("order-form").addEventListener("submit",e=>{
+    e.preventDefault();
+    const p=products[Number(select.value)], qty=Math.max(1,Number(document.getElementById("quantity").value)||1);
+    const total=p.price===null?"To be confirmed":"$"+(p.price*qty).toFixed(2);
+    const msg=[
+      "Hello SOS Supreme Tech, I would like to place an order.",
+      "",
+      "Order: "+p.name+" × "+qty,
+      "Price: "+money(p.price),
+      "Estimated subtotal: "+total,
+      "Delivery fee: To be confirmed based on my location",
+      "",
+      "Customer name: "+document.getElementById("customer").value,
+      "Phone: "+document.getElementById("phone").value,
+      "Delivery location: "+document.getElementById("location").value,
+      "Payment: "+document.getElementById("payment").value,
+      "Additional details: "+(document.getElementById("notes").value||"None")
+    ].join("\n");
+    window.open("https://wa.me/231887225271?text="+encodeURIComponent(msg),"_blank");
+  });
+  document.getElementById("year").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
