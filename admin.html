@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOS Supreme Tech | Owner Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7fc;color:#17233d;font-family:Arial,sans-serif}
+header{background:#123b82;color:white;padding:20px}
+header h2{margin:0}
+main{max-width:1000px;margin:25px auto;padding:16px}
+.card{background:white;padding:20px;border-radius:12px;margin-bottom:16px;box-shadow:0 2px 12px #0001}
+input{width:100%;padding:13px;margin:8px 0;border:1px solid #ccd4e0;border-radius:7px}
+button{background:#d6a62e;color:#14264a;border:0;padding:12px 18px;border-radius:7px;font-weight:bold;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.metric{background:#edf3ff;padding:16px;border-radius:9px}
+.metric strong{display:block;font-size:25px;margin-top:8px}
+small{color:#65728a}
+.hidden{display:none}
+.error{color:#b42318}
+table{width:100%;border-collapse:collapse}
+td,th{text-align:left;padding:10px;border-bottom:1px solid #e5e9f0}
+.tablewrap{overflow-x:auto}
+</style>
+</head>
+<body>
+<header>
+<h2>SOS Supreme Tech</h2>
+<p>Owner Administration Dashboard</p>
+</header>
+<main>
+<section class="card" id="login">
+<h2>Owner Login</h2>
+<p>Sign in using your registered owner email and password.</p>
+<input id="email" type="email" placeholder="Owner email">
+<input id="password" type="password" placeholder="Password">
+<button onclick="signIn()">Sign In</button>
+<p id="loginMessage" class="error"></p>
+</section>
+
+<section id="dashboard" class="hidden">
+<div class="card">
+<h2>Welcome, Owner</h2>
+<p id="ownerEmail"></p>
+<button onclick="loadDashboard()">Refresh Dashboard</button>
+<button onclick="signOut()">Sign Out</button>
+<p id="status"></p>
+</div>
+
+<div class="grid">
+<div class="metric">Products<strong id="productsCount">—</strong></div>
+<div class="metric">Invoices<strong id="invoicesCount">—</strong></div>
+<div class="metric">Payments<strong id="paymentsCount">—</strong></div>
+<div class="metric">Recorded payments<strong id="paymentsTotal">—</strong></div>
+</div>
+
+<div class="card">
+<h3>Products and Stock</h3>
+<div class="tablewrap"><table>
+<thead><tr><th>Product</th><th>Price</th><th>Stock</th></tr></thead>
+<tbody id="productsTable"></tbody>
+</table></div>
+</div>
+
+<div class="card">
+<h3>Recent Invoices</h3>
+<div class="tablewrap"><table>
+<thead><tr><th>Invoice</th><th>Customer</th><th>Total</th><th>Status</th></tr></thead>
+<tbody id="invoicesTable"></tbody>
+</table></div>
+</div>
+<p id="dataError" class="error"></p>
+</section>
+</main>
+
+<script>
+const SUPABASE_URL = "https://jfxwsaivzohyfxgwfmqk.supabase.co";
+const SUPABASE_KEY = "sb_publishable_T7QBpDp0PYH-wxqg7p_IgA_JWLPnaww";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+async function signIn(){
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ const message=document.getElementById("loginMessage");
+ message.textContent="Signing in...";
+ const {data,error}=await db.auth.signInWithPassword({email,password});
+ if(error){message.textContent=error.message;return;}
+ message.textContent="";
+ showDashboard(data.user);
+ await loadDashboard();
+}
+
+function showDashboard(user){
+ document.getElementById("login").classList.add("hidden");
+ document.getElementById("dashboard").classList.remove("hidden");
+ document.getElementById("ownerEmail").textContent=user.email;
+}
+
+async function loadDashboard(){
+ const errorBox=document.getElementById("dataError");
+ const status=document.getElementById("status");
+ errorBox.textContent="";
+ status.textContent="Loading business records...";
+
+ const [products,invoices,payments]=await Promise.all([
+  db.from("products").select("id,name,price,stock").order("name"),
+  db.from("invoices").select("id,invoice_number,customer_name,total,status,created_at").order("created_at",{ascending:false}).limit(10),
+  db.from("payments").select("amount")
+ ]);
+
+ const errors=[products.error,invoices.error,payments.error].filter(Boolean);
+ if(errors.length){
+  status.textContent="Dashboard connected, but some records could not be loaded.";
+  errorBox.textContent=errors.map(e=>e.message).join(" | ");
+  return;
+ }
+
+ document.getElementById("productsCount").textContent=products.data.length;
+ document.getElementById("invoicesCount").textContent=invoices.data.length;
+ document.getElementById("paymentsCount").textContent=payments.data.length;
+ const total=payments.data.reduce((sum,p)=>sum+Number(p.amount||0),0);
+ document.getElementById("paymentsTotal").textContent="$"+total.toFixed(2);
+
+ document.getElementById("productsTable").innerHTML=products.data.map(p=>
+ `<tr><td>${escapeHTML(p.name)}</td><td>$${Number(p.price).toFixed(2)}</td><td>${p.stock ?? "—"}</td></tr>`
+ ).join("");
+
+ document.getElementById("invoicesTable").innerHTML=invoices.data.map(i=>
+ `<tr><td>${escapeHTML(i.invoice_number)}</td><td>${escapeHTML(i.customer_name)}</td><td>$${Number(i.total).toFixed(2)}</td><td>${escapeHTML(i.status)}</td></tr>`
+ ).join("");
+
+ status.textContent="Dashboard data loaded.";
+}
+
+function escapeHTML(value){
+ return String(value ?? "").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+async function signOut(){
+ await db.auth.signOut();
+ location.reload();
+}
+
+db.auth.getSession().then(async ({data})=>{
+ if(data.session){
+  showDashboard(data.session.user);
+  await loadDashboard();
+ }
+});
+</script>
+</body>
+</html>
