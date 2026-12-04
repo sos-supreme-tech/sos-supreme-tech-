@@ -6,371 +6,122 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SOS Supreme Tech | Owner Dashboard</title>
 <style>
-:root {
-  --blue:#1746a2;
-  --gold:#d5a52a;
-  --white:#ffffff;
-  --bg:#f4f6fb;
-  --text:#202b3c;
-  --muted:#697586;
-}
-* {box-sizing:border-box}
-body {
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:var(--bg);
-  color:var(--text);
-}
-header {
-  background:var(--blue);
-  color:white;
-  padding:19px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-}
-header h2 {margin:0;font-size:19px}
-header small {color:#f6d985}
-.container {
-  display:flex;
-  min-height:calc(100vh - 65px);
-}
-nav {
-  width:220px;
-  background:white;
-  padding:18px 12px;
-  border-right:1px solid #e4e8ef;
-}
-nav button {
-  display:block;
-  width:100%;
-  text-align:left;
-  padding:13px;
-  margin-bottom:6px;
-  border:0;
-  border-radius:7px;
-  background:white;
-  color:var(--text);
-  font-size:14px;
-  cursor:pointer;
-}
-nav button.active,
-nav button:hover {
-  background:var(--blue);
-  color:white;
-}
-main {
-  flex:1;
-  padding:22px;
-  min-width:0;
-}
-h1 {font-size:23px;margin-top:0}
-.card {
-  background:white;
-  border-radius:10px;
-  padding:18px;
-  margin-bottom:18px;
-  box-shadow:0 2px 8px #142b4b0b;
-}
-.notice {
-  background:#fff8e5;
-  border-left:4px solid var(--gold);
-  padding:12px;
-  border-radius:5px;
-  font-size:13px;
-  margin-bottom:18px;
-}
-button.action {
-  background:var(--gold);
-  color:#17243b;
-  border:0;
-  padding:11px 16px;
-  border-radius:6px;
-  font-weight:bold;
-  cursor:pointer;
-}
-button.secondary {
-  background:#edf1f8;
-  color:var(--blue);
-  border:0;
-  padding:9px 12px;
-  border-radius:5px;
-  cursor:pointer;
-}
-table {
-  width:100%;
-  border-collapse:collapse;
-  min-width:600px;
-}
-th,td {
-  padding:12px;
-  border-bottom:1px solid #e8ebf1;
-  text-align:left;
-  font-size:13px;
-}
-th {color:var(--blue);background:#f5f7fc}
-.table-wrap {overflow-x:auto}
-input,textarea,select {
-  width:100%;
-  padding:11px;
-  margin:7px 0 14px;
-  border:1px solid #d8deea;
-  border-radius:6px;
-  font-size:14px;
-}
-label {font-size:13px;font-weight:bold}
-.form-grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
-}
-.hidden {display:none}
-.stat-grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:12px;
-}
-.stat strong {
-  display:block;
-  color:var(--blue);
-  font-size:23px;
-  margin-top:8px;
-}
-.muted {color:var(--muted);font-size:12px}
-#message {margin-top:12px;color:var(--blue);font-size:13px}
-footer {
-  text-align:center;
-  padding:20px;
-  color:var(--muted);
-  font-size:12px;
-}
-@media(max-width:700px) {
-  .container {display:block}
-  nav {
-    width:100%;
-    display:flex;
-    overflow-x:auto;
-    padding:9px;
-    border-right:0;
-    border-bottom:1px solid #e4e8ef;
-  }
-  nav button {
-    width:auto;
-    min-width:max-content;
-    margin:0 5px 0 0;
-  }
-  main {padding:14px}
-  .stat-grid {grid-template-columns:1fr}
-  .form-grid {grid-template-columns:1fr}
-}
+:root{--blue:#1746a2;--blue2:#0f3277;--gold:#d5a52a;--bg:#f4f6fb;--ink:#202b3c;--muted:#697586;--line:#e5eaf2;--white:#fff;--green:#16834a;--red:#c43b3b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+header{background:var(--blue);color:#fff;padding:17px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:800;letter-spacing:.5px}.brand small{display:block;color:#f6d985;font-weight:400;letter-spacing:0;margin-top:5px}
+.header-right{font-size:12px;text-align:right}.header-right strong{display:block;color:#ffe29a;font-size:13px}
+.layout{display:flex;min-height:calc(100vh - 70px)}
+nav{width:230px;background:#fff;border-right:1px solid var(--line);padding:16px 12px}
+nav .nav-label{font-size:10px;font-weight:700;color:#8b95a5;letter-spacing:1px;padding:8px 10px}
+nav button{display:block;width:100%;text-align:left;border:0;background:#fff;color:var(--ink);padding:12px 11px;margin:3px 0;border-radius:7px;font-size:14px;cursor:pointer}
+nav button.active,nav button:hover{background:var(--blue);color:#fff}
+main{flex:1;min-width:0;padding:22px;max-width:1500px}
+h1{font-size:24px;margin:0 0 7px}h2{font-size:18px;margin:0 0 14px}h3{font-size:16px;margin:0 0 14px}
+.sub{color:var(--muted);font-size:13px;margin:0 0 18px}
+.notice{background:#fff8e5;border-left:4px solid var(--gold);padding:12px 14px;border-radius:6px;font-size:13px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-bottom:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:17px;box-shadow:0 2px 8px #142b4b08;margin-bottom:16px}
+.stat-label{font-size:12px;color:var(--muted)}.stat-value{font-size:23px;font-weight:800;color:var(--blue);margin:8px 0 3px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:13px}
+button.primary{background:var(--gold);color:#17243b;border:0;border-radius:6px;padding:11px 15px;font-weight:700;cursor:pointer}
+button.secondary{background:#edf1f8;color:var(--blue);border:0;border-radius:6px;padding:9px 12px;cursor:pointer}
+button.danger{background:#fff0f0;color:var(--red);border:1px solid #f0cccc;border-radius:6px;padding:8px 10px;cursor:pointer}
+input,textarea,select{width:100%;padding:10px 11px;margin:6px 0 13px;border:1px solid #d8deea;border-radius:6px;font-size:14px;background:#fff;color:var(--ink)}
+label{font-size:12px;font-weight:700}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-size:13px}th{background:#f5f7fc;color:var(--blue);font-size:12px}
+.pill{display:inline-block;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:700;background:#eaf7ef;color:var(--green)}
+.old{color:var(--red);text-decoration:line-through}.muted{color:var(--muted);font-size:12px}
+.hidden{display:none!important}.section{display:none}.section.active{display:block}
+.empty{padding:20px;text-align:center;color:var(--muted);font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:760px){.layout{display:block}nav{width:100%;display:flex;overflow-x:auto;padding:8px;border-right:0;border-bottom:1px solid var(--line)}nav .nav-label{display:none}nav button{width:auto;min-width:max-content;margin:0 4px}.grid{grid-template-columns:1fr}main{padding:14px}.form-grid{grid-template-columns:1fr}.header-right{font-size:11px}}
 </style>
 </head>
 <body>
-
 <header>
-  <div>
-    <h2>SOS SUPREME TECH</h2>
-    <small>Technology • Quality • Trust</small>
-  </div>
-  <strong>OWNER / ADMIN</strong>
+  <div class="brand">SOS SUPREME TECH<small>Technology • Quality • Trust</small></div>
+  <div class="header-right"><strong>OWNER / ADMIN DASHBOARD</strong>Management workspace</div>
 </header>
-
-<div class="container">
+<div class="layout">
 <nav id="navigation">
+  <div class="nav-label">MANAGEMENT</div>
   <button class="active" data-section="products">Products</button>
   <button data-section="orders">Orders</button>
   <button data-section="invoices">Invoices</button>
   <button data-section="payments">Payments</button>
-  <button data-section="stock">Stock Management</button>
+  <button data-section="stock">Stock</button>
   <button data-section="delivery">Delivery</button>
   <button data-section="customers">Customers</button>
   <button data-section="staff">Staff & Permissions</button>
   <button data-section="reports">Reports</button>
   <button data-section="settings">Settings</button>
 </nav>
-
 <main>
-<section id="products">
+<section id="products" class="section active">
   <h1>Products Management</h1>
-
-  <div class="notice">
-    Preview mode: product changes are not yet saved to Supabase.
+  <p class="sub">Manage the approved starting catalogue for SOS Supreme Tech.</p>
+  <div class="notice"><strong>Setup preview:</strong> This page currently displays local preview data only. Changes made here are not yet saved to Supabase. Database connection and access controls must be completed before live use.</div>
+  <div class="grid">
+    <div class="card"><div class="stat-label">Starting catalogue</div><div class="stat-value" id="productCount">3</div><div class="muted">Approved initial products</div></div>
+    <div class="card"><div class="stat-label">Owner control</div><div class="stat-value">Enabled</div><div class="muted">Price approval remains with Owner</div></div>
+    <div class="card"><div class="stat-label">Live database</div><div class="stat-value">Pending</div><div class="muted">Not connected in this preview</div></div>
   </div>
-
-  <div class="stat-grid">
-    <div class="card stat">
-      Catalogue
-      <strong>3</strong>
-      <span class="muted">Initial products</span>
-    </div>
-    <div class="card stat">
-      Product management
-      <strong>Owner</strong>
-      <span class="muted">Management access</span>
-    </div>
-    <div class="card stat">
-      Database
-      <strong>Pending</strong>
-      <span class="muted">Connection setup</span>
-    </div>
-  </div>
-
   <div class="card">
-    <h3>Product Catalogue</h3>
-    <button class="action" onclick="showForm()">+ Add Product</button>
-
-    <div class="table-wrap" style="margin-top:16px">
-      <table>
-        <thead>
-          <tr>
-            <th>Product</th>
-            <th>Current Price</th>
-            <th>Old Price</th>
-            <th>Status</th>
-          </tr>
-        </thead>
-        <tbody id="productRows"></tbody>
-      </table>
-    </div>
+    <div class="toolbar"><div><h2>Product Catalogue</h2><div class="muted">Initial products: Hair Removal Paste, GPS Tracker and CCTV Camera</div></div><button class="primary" id="addBtn">+ Add Product</button></div>
+    <div class="table-wrap"><table><thead><tr><th>Product</th><th>Current Price</th><th>Old Price</th><th>Stock</th><th>Status</th><th>Action</th></tr></thead><tbody id="productRows"></tbody></table></div>
   </div>
-
-  <div class="card hidden" id="productForm">
-    <h3>Add Product</h3>
-    <form id="addProduct">
-      <label>Product Name</label>
-      <input id="productName" required>
-
-      <label>Description</label>
-      <textarea id="description"></textarea>
-
+  <div class="card hidden" id="productEditor">
+    <h2 id="formTitle">Add Product</h2>
+    <form id="productForm">
+      <input type="hidden" id="editIndex" value="-1">
       <div class="form-grid">
-        <div>
-          <label>Current Price ($)</label>
-          <input id="price" type="number" min="0" step="0.01" required>
-        </div>
-        <div>
-          <label>Old Price ($)</label>
-          <input id="oldPrice" type="number" min="0" step="0.01">
-        </div>
-        <div>
-          <label>Category</label>
-          <input id="category">
-        </div>
-        <div>
-          <label>Stock Quantity</label>
-          <input id="stock" type="number" min="0" step="1">
-        </div>
+        <div><label for="pName">Product name</label><input id="pName" required></div>
+        <div><label for="pCategory">Category</label><input id="pCategory" placeholder="e.g. Security & Tech"></div>
+        <div><label for="pPrice">Current selling price (USD)</label><input id="pPrice" type="number" min="0" step="0.01" required></div>
+        <div><label for="pOld">Old price (USD)</label><input id="pOld" type="number" min="0" step="0.01"></div>
+        <div><label for="pStock">Stock quantity</label><input id="pStock" type="number" min="0" step="1"></div>
+        <div><label for="pStatus">Product status</label><select id="pStatus"><option>Active</option><option>Inactive</option></select></div>
       </div>
-
-      <label>Product Image URL</label>
-      <input id="image" type="url">
-
-      <button class="action" type="submit">Add to Preview</button>
-      <button class="secondary" type="button" onclick="hideForm()">Cancel</button>
+      <label for="pDescription">Description</label><textarea id="pDescription" rows="3"></textarea>
+      <label for="pImage">Product image URL (optional)</label><input id="pImage" type="url" placeholder="https://">
+      <button class="primary" type="submit">Save to Preview</button>
+      <button class="secondary" type="button" id="cancelBtn">Cancel</button>
+      <p class="muted" id="formMessage">Preview only — not saved to the live database.</p>
     </form>
-    <p id="message"></p>
   </div>
+  <div class="card"><h3>Owner approval rule</h3><p class="muted">Staff may be assigned product and stock tasks according to their individual permissions. Product price changes require Owner approval. The Owner can allow, deny, change or revoke staff permissions.</p></div>
 </section>
-
-<div id="otherSections" class="hidden">
-  <div class="card">
-    <h1 id="sectionTitle"></h1>
-    <p>This section is reserved for SOS Supreme Tech management.</p>
-    <p class="muted">
-      Configuration will be completed before final system testing.
-    </p>
-  </div>
+<div id="otherSections" class="section">
+  <div class="card"><h1 id="sectionTitle"></h1><p>This management area is reserved in the dashboard navigation.</p><p class="muted">Its detailed workflow, database connection and permissions will be configured in the agreed build sequence. No live operation is claimed here.</p></div>
 </div>
-
 </main>
 </div>
-
-<footer>
-  SOS Supreme Tech — Your Technology, Our Priority.
-  <br>Deed not word.
-</footer>
-
+<footer>SOS Supreme Tech — Your Technology, Our Priority. · Deed not word.</footer>
 <script>
-let products = [
-  {name:"Hair Removal Paste",price:5,old:6.25,status:"Active"},
-  {name:"GPS Tracker",price:30,old:37.50,status:"Active"},
-  {name:"CCTV Camera",price:30,old:37.50,status:"Active"}
+const products=[
+ {name:"Hair Removal Paste",price:5,old:6.25,stock:0,status:"Active",category:"Personal Care",description:"",image:""},
+ {name:"GPS Tracker",price:30,old:37.50,stock:0,status:"Active",category:"Security & Tech",description:"",image:""},
+ {name:"CCTV Camera",price:30,old:37.50,stock:0,status:"Active",category:"Security & Tech",description:"",image:""}
 ];
-
-function renderProducts() {
-  document.getElementById("productRows").innerHTML =
-    products.map(p => `
-      <tr>
-        <td>${escapeText(p.name)}</td>
-        <td>$${p.price.toFixed(2)}</td>
-        <td><del style="color:#c43b3b">$${p.old.toFixed(2)}</del></td>
-        <td>${p.status}</td>
-      </tr>
-    `).join("");
+const $=id=>document.getElementById(id);
+const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function render(){
+ $("productCount").textContent=products.length;
+ $("productRows").innerHTML=products.map((p,i)=>`<tr><td><strong>${safe(p.name)}</strong><div class="muted">${safe(p.category)}</div></td><td>$${Number(p.price).toFixed(2)}</td><td>${p.old?`<span class="old">$${Number(p.old).toFixed(2)}</span>`:"—"}</td><td>${Number(p.stock)||0}</td><td><span class="pill" style="${p.status==="Inactive"?"background:#f1f2f5;color:#697586":""}">${safe(p.status)}</span></td><td><button class="secondary" onclick="editProduct(${i})">Edit</button></td></tr>`).join("");
 }
-
-function escapeText(value) {
-  return String(value).replace(/[&<>"']/g, c => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",
-    '"':"&quot;","'":"&#39;"
-  }[c]));
-}
-
-function showForm() {
-  document.getElementById("productForm").classList.remove("hidden");
-}
-function hideForm() {
-  document.getElementById("productForm").classList.add("hidden");
-}
-
-document.getElementById("addProduct").addEventListener("submit",e=>{
-  e.preventDefault();
-  products.push({
-    name:document.getElementById("productName").value,
-    price:Number(document.getElementById("price").value),
-    old:Number(document.getElementById("oldPrice").value)||0,
-    status:"Active"
-  });
-  renderProducts();
-  document.getElementById("message").textContent =
-    "Added to temporary preview only. Not saved to Supabase.";
-  e.target.reset();
-});
-
-const titles = {
-  orders:"Orders Management",
-  invoices:"Invoice Management",
-  payments:"Payments Management",
-  stock:"Stock Management",
-  delivery:"Delivery Management",
-  customers:"Customer Management",
-  staff:"Staff & Permissions",
-  reports:"Business Reports",
-  settings:"Dashboard Settings"
-};
-
-document.querySelectorAll("#navigation button").forEach(btn=>{
-  btn.addEventListener("click",()=>{
-    document.querySelectorAll("#navigation button")
-      .forEach(b=>b.classList.remove("active"));
-    btn.classList.add("active");
-
-    const section=btn.dataset.section;
-    document.getElementById("products").classList.toggle(
-      "hidden",section!=="products"
-    );
-    document.getElementById("otherSections").classList.toggle(
-      "hidden",section==="products"
-    );
-    document.getElementById("sectionTitle").textContent =
-      titles[section] || "";
-  });
-});
-
-renderProducts();
+function openEditor(){ $("productEditor").classList.remove("hidden"); $("formTitle").textContent="Add Product"; $("productForm").reset(); $("editIndex").value="-1"; }
+function editProduct(i){const p=products[i];$("productEditor").classList.remove("hidden");$("formTitle").textContent="Edit Product";$("editIndex").value=i;$("pName").value=p.name;$("pCategory").value=p.category;$("pPrice").value=p.price;$("pOld").value=p.old||"";$("pStock").value=p.stock||0;$("pStatus").value=p.status;$("pDescription").value=p.description||"";$("pImage").value=p.image||"";$("formMessage").textContent="Preview only — not saved to the live database.";}
+$("addBtn").addEventListener("click",openEditor);
+$("cancelBtn").addEventListener("click",()=>$("productEditor").classList.add("hidden"));
+$("productForm").addEventListener("submit",e=>{e.preventDefault();const i=Number($("editIndex").value);const p={name:$("pName").value.trim(),category:$("pCategory").value.trim(),price:Number($("pPrice").value),old:Number($("pOld").value)||0,stock:Number($("pStock").value)||0,status:$("pStatus").value,description:$("pDescription").value.trim(),image:$("pImage").value.trim()};if(i>=0)products[i]=p;else products.push(p);render();$("productEditor").classList.add("hidden");});
+const titles={orders:"Orders Management",invoices:"Invoice Management",payments:"Payments Management",stock:"Stock Management",delivery:"Delivery Management",customers:"Customer Management",staff:"Staff & Permissions",reports:"Business Reports",settings:"Dashboard Settings"};
+document.querySelectorAll("#navigation button").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll("#navigation button").forEach(b=>b.classList.remove("active"));btn.classList.add("active");const s=btn.dataset.section;$("products").classList.toggle("active",s==="products");$("otherSections").classList.toggle("active",s!=="products");$("sectionTitle").textContent=titles[s]||"";}));
+render();
 </script>
 </body>
 </html>
+
 
 
