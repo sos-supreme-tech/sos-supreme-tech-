@@ -1,19 +1,3 @@
-sos-supreme-tech-
-Repository navigation
-Code
-Issues
-Pull requests
-sos-supreme-tech-
-/admin.html
-
-sos-supreme-tech
-now
-289 lines (262 loc) · 15 KB
-
-Code
-
-Blame
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -28,7 +12,7 @@ body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink)
 header{background:#fff;border-bottom:3px solid var(--gold);padding:18px 20px}
 header h1{margin:0;color:var(--blue);font-size:22px}
 header p{margin:6px 0 0;color:var(--muted);font-size:13px}
-main{max-width:1150px;margin:22px auto;padding:0 14px}
+main{max-width:1200px;margin:22px auto;padding:0 14px}
 .panel,.stat{background:#fff;border:1px solid #e4e9f2;border-radius:12px;padding:18px;margin-bottom:16px}
 #login{max-width:420px;margin:55px auto}
 h2{font-size:19px;margin:0 0 15px}
@@ -48,11 +32,12 @@ th,td{text-align:left;padding:11px 9px;border-bottom:1px solid #e8edf4;font-size
 th{color:var(--blue);background:#f7f9fd}
 .table-wrap{overflow-x:auto}
 .hidden{display:none!important}
-.note{font-size:13px;color:var(--muted);line-height:1.5}
+.note{font-size:13px;color:var(--muted);line-height:1.55}
 .status{padding:10px;border-radius:8px;background:#fff7df;color:#71520b;font-size:13px;margin-bottom:14px}
 .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
 label{font-size:13px;font-weight:bold;color:#43516a}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+ul{line-height:1.7}
 </style>
 </head>
 <body>
@@ -60,7 +45,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
   <h1>SOS SUPREME TECH</h1>
   <p>Technology • Quality • Trust | Your Technology, Our Priority. | Deed not word</p>
 </header>
-
 <main>
 <section id="login" class="panel">
   <h2>Owner / Admin Login</h2>
@@ -79,18 +63,21 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
     <span id="ownerEmail" class="note"></span>
     <button class="gray" style="float:right" onclick="logout()">Sign out</button>
   </div>
-
-  <div class="status">
-    Dashboard setup in progress. Database security policies must also restrict access to authorized users. Do not share your password or any service-role key.
-  </div>
+  <div class="status">OWNER CONTROL PANEL — configuration draft. Sections marked “Setup pending” are layouts and agreed requirements only; they are not active workflows yet. Database security policies must enforce all permissions. Never share your password or a service-role key.</div>
 
   <nav>
     <button class="active" onclick="showTab('overview',this)">Overview</button>
-    <button onclick="showTab('products',this)">Products & Stock</button>
+    <button onclick="showTab('products',this)">Products</button>
+    <button onclick="showTab('orders',this)">Orders</button>
     <button onclick="showTab('invoices',this)">Invoices</button>
     <button onclick="showTab('payments',this)">Payments</button>
-    <button onclick="showTab('staff',this)">Staff & Access</button>
-    <button onclick="showTab('controls',this)">Business Controls</button>
+    <button onclick="showTab('stock',this)">Stock</button>
+    <button onclick="showTab('delivery',this)">Delivery</button>
+    <button onclick="showTab('customers',this)">Customers</button>
+    <button onclick="showTab('staff',this)">Staff & Permissions</button>
+    <button onclick="showTab('promotions',this)">Promotions</button>
+    <button onclick="showTab('reports',this)">Reports</button>
+    <button onclick="showTab('settings',this)">Business Settings</button>
   </nav>
 
   <section id="overview" class="tab">
@@ -102,8 +89,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
     </div>
     <div class="panel">
       <h2>Business overview</h2>
-      <p class="note">Use the sections above to manage products and review official sales invoices and recorded payments. Customer WhatsApp enquiries are not treated as official sales records.</p>
-      <button onclick="refreshAll()">Refresh dashboard</button>
+      <p class="note">Use this dashboard to manage the shop. A WhatsApp enquiry is not an official sale; confirm order details with the customer before recording the transaction.</p>
+      <button onclick="refreshAll()">Refresh dashboard data</button>
     </div>
   </section>
 
@@ -121,61 +108,100 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
       <label>Description</label>
       <textarea id="pDescription" rows="3" placeholder="Product description"></textarea>
       <button class="gold" onclick="addProduct()">Save product</button>
+      <p class="note">Initial catalogue scope: Hair Removal Paste, GPS Tracker, and CCTV Camera. Owner controls product prices. Staff price changes must require owner approval when staff permissions are implemented.</p>
     </div>
     <div class="panel">
       <h2>Product catalogue</h2>
       <button onclick="loadProducts()">Refresh products</button>
       <div class="table-wrap">
         <table><thead><tr><th>ID</th><th>Product</th><th>Price</th><th>Old price</th><th>Stock</th><th>Active</th><th>Actions</th></tr></thead>
-        <tbody id="productRows"><tr><td colspan="7">Loading products…</td></tr></tbody></table>
+        <tbody id="productRows"><tr><td colspan="7">Sign in to load products.</td></tr></tbody></table>
       </div>
     </div>
   </section>
 
-  <section id="invoices" class="tab hidden">
-    <div class="panel">
-      <h2>Official sales invoices</h2>
-      <button onclick="loadInvoices()">Refresh invoices</button>
-      <div class="table-wrap">
-        <table><thead><tr><th>Invoice</th><th>Customer</th><th>Total</th><th>Status</th><th>Date</th></tr></thead>
-        <tbody id="invoiceRows"><tr><td colspan="5">Loading invoices…</td></tr></tbody></table>
-      </div>
-      <p class="note">Invoices are the official sales records for this business.</p>
-    </div>
-  </section>
+  <section id="orders" class="tab hidden"><div class="panel">
+    <h2>Customer orders</h2>
+    <p class="note"><strong>Setup pending.</strong> Reserved for WhatsApp-confirmed orders, customer details, ordered items, delivery or collection choice, final confirmed totals, and order status.</p>
+    <p class="note">A WhatsApp enquiry alone is not an official sale. Record an order after the shop confirms the details with the customer.</p>
+  </div></section>
 
-  <section id="payments" class="tab hidden">
-    <div class="panel">
-      <h2>Payment records</h2>
-      <button onclick="loadPayments()">Refresh payments</button>
-      <div class="table-wrap">
-        <table><thead><tr><th>Invoice ID</th><th>Amount</th><th>Method</th><th>Reference</th><th>Date</th></tr></thead>
-        <tbody id="paymentRows"><tr><td colspan="5">Loading payments…</td></tr></tbody></table>
-      </div>
-    </div>
-  </section>
+  <section id="invoices" class="tab hidden"><div class="panel">
+    <h2>Official sales invoices</h2>
+    <button onclick="loadInvoices()">Refresh invoices</button>
+    <div class="table-wrap"><table><thead><tr><th>Invoice</th><th>Customer</th><th>Total</th><th>Status</th><th>Date</th></tr></thead>
+    <tbody id="invoiceRows"><tr><td colspan="5">Sign in to load invoices.</td></tr></tbody></table></div>
+    <p class="note">SOS customer invoice: shows the exact amount paid by the customer. ST stock-holder invoice/statement: records the stock holder's settlement and commission. PDF, sharing, signature, and paid-stamp workflows are setup pending.</p>
+    <p class="note">Physical stock holders and sales agents are intended to earn the same commission rate on eligible sales. The commission rate and calculation rules still require owner confirmation.</p>
+  </div></section>
 
-  <section id="staff" class="tab hidden">
-    <div class="panel">
-      <h2>Staff accounts & permissions</h2>
-      <p>Staff access is not enabled from this page yet.</p>
-      <p class="note">The owner must approve each staff member before access is granted. Permissions must be enforced with database policies, not just hidden buttons or page checks. Owner approval and permission revocation will be configured after the database security rules are in place.</p>
-    </div>
-  </section>
+  <section id="payments" class="tab hidden"><div class="panel">
+    <h2>Payment records</h2>
+    <button onclick="loadPayments()">Refresh payments</button>
+    <div class="table-wrap"><table><thead><tr><th>Invoice ID</th><th>Amount</th><th>Method</th><th>Reference</th><th>Date</th></tr></thead>
+    <tbody id="paymentRows"><tr><td colspan="5">Sign in to load payments.</td></tr></tbody></table></div>
+  </div></section>
 
-  <section id="controls" class="tab hidden">
-    <div class="panel">
-      <h2>Business controls</h2>
-      <p class="note">This section is reserved for owner-controlled settings, promotions, delivery rules, notifications, reports, audit history and security controls. These features will only be activated after their database rules and workflows are configured.</p>
-      <p><strong>Business:</strong> SOS Supreme Tech</p>
-      <p><strong>Tagline:</strong> Your Technology, Our Priority.</p>
-      <p><strong>Additional slogan:</strong> Deed not word</p>
-      <p><strong>Customer contact:</strong> WhatsApp chat and WhatsApp calls</p>
-    </div>
-  </section>
+  <section id="stock" class="tab hidden"><div class="panel">
+    <h2>Stock & inventory</h2>
+    <p class="note"><strong>Setup pending.</strong> Planned stock records include stock received, stock on hand, stock issued to physical stock holders or sales agents, returns to stock, damaged items, and manual cash sales that reduce stock.</p>
+    <p class="note">Product quantity is currently managed under Products. Separate stock movement records have not yet been connected.</p>
+  </div></section>
+
+  <section id="delivery" class="tab hidden"><div class="panel">
+    <h2>Delivery management</h2>
+    <p><strong>Agreed delivery rules for configuration:</strong></p>
+    <ul>
+      <li>Monrovia: add $2 per product to the displayed price for free delivery.</li>
+      <li>Customer collection: subtract the $2 per product delivery allowance, so the customer pays the original product price.</li>
+      <li>Outside Monrovia: delivery fee depends on the customer's location and is confirmed on WhatsApp.</li>
+    </ul>
+    <p class="note">Delivery assignments, delivery status, proof of delivery, and delivery-agent permissions are setup pending.</p>
+  </div></section>
+
+  <section id="customers" class="tab hidden"><div class="panel">
+    <h2>Customer records</h2>
+    <p class="note"><strong>Setup pending.</strong> Reserved for customer names, WhatsApp contact details, delivery locations, order history, invoices, and payment history. Access to personal customer information must be permission-controlled.</p>
+  </div></section>
+
+  <section id="staff" class="tab hidden"><div class="panel">
+    <h2>Staff accounts & permissions</h2>
+    <p class="note"><strong>Setup pending — no staff access is being granted by this draft.</strong></p>
+    <ul>
+      <li>Owner/Admin: full owner-controlled access.</li>
+      <li>Sales & Delivery Manager: access only to sections and actions the Owner approves.</li>
+      <li>Physical stock holders and sales agents: individual permissions according to their approved duties.</li>
+      <li>The Owner can allow or revoke each person's viewing and action permissions.</li>
+      <li>Staff price changes require Owner approval.</li>
+      <li>All dashboards should use a consistent design, with access controlled individually.</li>
+    </ul>
+    <p class="note">Permissions must be enforced by database security policies, not merely by hiding buttons or sections. Owner may perform sales or delivery tasks if staff are unavailable.</p>
+  </div></section>
+
+  <section id="promotions" class="tab hidden"><div class="panel">
+    <h2>Promotions & offers</h2>
+    <p class="note"><strong>Setup pending.</strong> Planned Owner/Admin controls: select products, set promotional prices, create banners or messages, choose start and end dates, and activate, pause, or end promotions.</p>
+    <p class="note">Shop promotions are separate from paid social-media advertising. Promotion pricing and dates must be owner-controlled.</p>
+  </div></section>
+
+  <section id="reports" class="tab hidden"><div class="panel">
+    <h2>Business reports</h2>
+    <p class="note"><strong>Setup pending.</strong> Reserved for sales, payments, outstanding balances, product performance, stock movement, delivery, commissions, and profit summaries. Reports must use recorded and verified business transactions.</p>
+  </div></section>
+
+  <section id="settings" class="tab hidden"><div class="panel">
+    <h2>Business settings & owner controls</h2>
+    <p><strong>Business:</strong> SOS Supreme Tech</p>
+    <p><strong>Brand line:</strong> Technology • Quality • Trust</p>
+    <p><strong>Tagline:</strong> Your Technology, Our Priority.</p>
+    <p><strong>Additional slogan:</strong> Deed not word</p>
+    <p><strong>Design:</strong> White background, royal-blue headers, gold action buttons.</p>
+    <p><strong>Customer contact:</strong> WhatsApp chat and WhatsApp calls.</p>
+    <p><strong>Order process:</strong> Shop confirms final order details, delivery or collection, and total with the customer on WhatsApp.</p>
+    <p class="note">Reserved for owner-controlled notifications, audit history, security controls, and business settings. Features are not active until their database rules and workflows are configured.</p>
+  </div></section>
 </section>
 </main>
-
 <footer>SOS Supreme Tech — Technology • Quality • Trust</footer>
 
 <script>
@@ -185,7 +211,6 @@ const OWNER_EMAIL = "sossupremetech@gmail.com";
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 function message(text){document.getElementById("loginMessage").textContent=text;}
-
 async function login(){
   const email=document.getElementById("email").value.trim().toLowerCase();
   const password=document.getElementById("password").value;
@@ -193,30 +218,26 @@ async function login(){
   message("Signing in…");
   const {data,error}=await db.auth.signInWithPassword({email,password});
   if(error){message(error.message);return;}
-  if(data.user.email.toLowerCase()!==OWNER_EMAIL){
-    await db.auth.signOut();
-    message("Access denied.");
-    return;
-  }
+  if(data.user.email.toLowerCase()!==OWNER_EMAIL){await db.auth.signOut();message("Access denied.");return;}
   showDashboard(data.user);
 }
-
 async function logout(){await db.auth.signOut();location.reload();}
-
 function showDashboard(user){
   document.getElementById("login").classList.add("hidden");
   document.getElementById("dashboard").classList.remove("hidden");
   document.getElementById("ownerEmail").textContent=" — "+user.email;
   refreshAll();
 }
-
 function showTab(id,button){
   document.querySelectorAll(".tab").forEach(x=>x.classList.add("hidden"));
   document.getElementById(id).classList.remove("hidden");
   document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
   button.classList.add("active");
 }
-
+function escapeHTML(value){
+  return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function formatDate(value){return value?new Date(value).toLocaleString():"—";}
 async function loadProducts(){
   const body=document.getElementById("productRows");
   body.innerHTML="<tr><td colspan='7'>Loading…</td></tr>";
@@ -225,36 +246,29 @@ async function loadProducts(){
   document.getElementById("productCount").textContent=data.length;
   document.getElementById("lowStockCount").textContent=data.filter(p=>Number(p.stock)<=5).length;
   body.innerHTML=data.map(p=>`<tr>
-    <td>${p.id}</td><td>${escapeHTML(p.name)}</td>
-    <td>$${Number(p.price||0).toFixed(2)}</td>
-    <td>${p.old_price==null?"—":"$"+Number(p.old_price).toFixed(2)}</td>
-    <td>${p.stock??0}</td><td>${p.is_active?"Yes":"No"}</td>
+    <td>${p.id}</td><td>${escapeHTML(p.name)}</td><td>$${Number(p.price||0).toFixed(2)}</td>
+    <td>${p.old_price==null?"—":"$"+Number(p.old_price).toFixed(2)}</td><td>${p.stock??0}</td>
+    <td>${p.is_active?"Yes":"No"}</td>
     <td><button class="gray" onclick="editProduct(${p.id},${JSON.stringify(String(p.name)).replace(/</g,"\\u003c")},${Number(p.price||0)},${Number(p.old_price||0)},${Number(p.stock||0)})">Edit</button>
     <button class="${p.is_active?"red":"gold"}" onclick="toggleProduct(${p.id},${!p.is_active})">${p.is_active?"Hide":"Publish"}</button></td>
   </tr>`).join("")||"<tr><td colspan='7'>No products found.</td></tr>";
 }
-
 async function addProduct(){
   const name=document.getElementById("pName").value.trim();
   const price=Number(document.getElementById("pPrice").value);
   const stock=Number(document.getElementById("pStock").value);
   if(!name||!Number.isFinite(price)||price<0||!Number.isInteger(stock)||stock<0){alert("Enter a product name, valid price and whole-number stock quantity.");return;}
-  const item={
-    name,price,stock,
-    old_price:document.getElementById("pOldPrice").value===""?null:Number(document.getElementById("pOldPrice").value),
+  const oldValue=document.getElementById("pOldPrice").value;
+  const item={name,price,stock,old_price:oldValue===""?null:Number(oldValue),
     category:document.getElementById("pCategory").value.trim(),
     image_url:document.getElementById("pImage").value.trim(),
-    description:document.getElementById("pDescription").value.trim(),
-    is_active:true
-  };
+    description:document.getElementById("pDescription").value.trim(),is_active:true};
   const {error}=await db.from("products").insert(item);
   if(error){alert("Product was not saved: "+error.message);return;}
   alert("Product saved.");
-  ["pName","pCategory","pPrice","pOldPrice","pStock","pImage","pDescription"].forEach(id=>document.getElementById(id).value="");
-  document.getElementById("pStock").value="0";
-  loadProducts();
+  ["pName","pCategory","pPrice","pOldPrice","pImage","pDescription"].forEach(id=>document.getElementById(id).value="");
+  document.getElementById("pStock").value="0";loadProducts();
 }
-
 async function editProduct(id,name,price,oldPrice,stock){
   const newName=prompt("Product name:",name);if(newName===null)return;
   const newPrice=prompt("Selling price (USD):",price);if(newPrice===null)return;
@@ -265,14 +279,11 @@ async function editProduct(id,name,price,oldPrice,stock){
   if(error){alert("Update failed: "+error.message);return;}
   alert("Product updated.");loadProducts();
 }
-
 async function toggleProduct(id,active){
   if(!confirm(active?"Publish this product?":"Hide this product from the shop?"))return;
   const {error}=await db.from("products").update({is_active:active}).eq("id",id);
-  if(error){alert("Could not update product: "+error.message);return;}
-  loadProducts();
+  if(error){alert("Could not update product: "+error.message);return;}loadProducts();
 }
-
 async function loadInvoices(){
   const body=document.getElementById("invoiceRows");
   const {data,error}=await db.from("invoices").select("invoice_number,customer_name,total,status,created_at").order("created_at",{ascending:false}).limit(100);
@@ -280,7 +291,6 @@ async function loadInvoices(){
   document.getElementById("invoiceCount").textContent=data.length;
   body.innerHTML=data.map(x=>`<tr><td>${escapeHTML(x.invoice_number)}</td><td>${escapeHTML(x.customer_name)}</td><td>$${Number(x.total||0).toFixed(2)}</td><td>${escapeHTML(x.status)}</td><td>${formatDate(x.created_at)}</td></tr>`).join("")||"<tr><td colspan='5'>No invoices found.</td></tr>";
 }
-
 async function loadPayments(){
   const body=document.getElementById("paymentRows");
   const {data,error}=await db.from("payments").select("invoice_id,amount,payment_method,transaction_reference,payment_date").order("payment_date",{ascending:false}).limit(100);
@@ -288,11 +298,7 @@ async function loadPayments(){
   document.getElementById("paymentCount").textContent=data.length;
   body.innerHTML=data.map(x=>`<tr><td>${x.invoice_id}</td><td>$${Number(x.amount||0).toFixed(2)}</td><td>${escapeHTML(x.payment_method)}</td><td>${escapeHTML(x.transaction_reference||"—")}</td><td>${formatDate(x.payment_date)}</td></tr>`).join("")||"<tr><td colspan='5'>No payments found.</td></tr>";
 }
-
 async function refreshAll(){await Promise.all([loadProducts(),loadInvoices(),loadPayments()]);}
-function formatDate(value){return value?new Date(value).toLocaleString():"—";}
-function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-
 db.auth.getSession().then(({data})=>{
   const user=data.session?.user;
   if(user&&user.email?.toLowerCase()===OWNER_EMAIL)showDashboard(user);
@@ -301,3 +307,4 @@ db.auth.getSession().then(({data})=>{
 </script>
 </body>
 </html>
+
